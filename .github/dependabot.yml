@@ -23,6 +23,9 @@ updates:
         update-types: ["version-update:semver-major"]
       - dependency-name: "@mysten/wallet-standard"
         update-types: ["version-update:semver-minor", "version-update:semver-major"]
+      # @mysten/walrus 2 needs @mysten/sui 3: adopted by the same fleet-wide move, not by a bot (FU-0229).
+      - dependency-name: "@mysten/walrus"
+        update-types: ["version-update:semver-major"]
     groups:
       npm-minor-patch:
         update-types: [minor, patch]

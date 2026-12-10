@@ -6,6 +6,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
 
 ## [Unreleased]
 
+## [0.1.45] - 2026-12-10
+
 ## [0.1.44] - 2026-11-27
 
 - The errors for an invalid or insecure relay host no longer repeat the host (it can carry a credential); they name the origin only.

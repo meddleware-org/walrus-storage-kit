@@ -1,6 +1,6 @@
 {
   "name": "@meddleware/walrus-storage-kit",
-  "version": "0.1.44",
+  "version": "0.1.45",
   "description": "Shared Vue 3 UI for the Walrus upload relay: relay selection + tip estimation, NFT-gate access, and a blob-upload widget. Built on @meddleware/walrus-storage-client + @meddleware/access-gate-client.",
   "author": "Meddleware <dev@meddleware.co.uk>",
   "license": "0BSD",
@@ -41,25 +41,25 @@
     "shots": "SHOTS=1 playwright test"
   },
   "peerDependencies": {
-    "@meddleware/design-tokens": "^0.1.14",
-    "@meddleware/ui": "^0.1.47",
-    "@mysten/sui": "^2.36.0",
-    "@mysten/walrus": "~1.2.35",
+    "@meddleware/design-tokens": "^0.1.17",
+    "@meddleware/ui": "^0.1.50",
+    "@mysten/sui": "^3.1.1",
+    "@mysten/walrus": "^2.0.4",
     "vue": "^3.5.0"
   },
   "dependencies": {
-    "@meddleware/access-gate-client": "^0.0.14",
-    "@meddleware/walrus-storage-client": "^0.0.36",
-    "@meddleware/web-utils": "^0.0.5"
+    "@meddleware/access-gate-client": "^0.0.16",
+    "@meddleware/walrus-storage-client": "^0.0.37",
+    "@meddleware/web-utils": "^0.0.6"
   },
   "devDependencies": {
     "@axe-core/playwright": "~4.14.0",
-    "@meddleware/design-tokens": "^0.1.14",
-    "@meddleware/eslint-config": "^0.0.5",
-    "@meddleware/frontend-config": "^0.0.19",
-    "@meddleware/ui": "^0.1.47",
-    "@mysten/sui": "^2.36.0",
-    "@mysten/walrus": "~1.2.35",
+    "@meddleware/design-tokens": "^0.1.17",
+    "@meddleware/eslint-config": "^0.0.6",
+    "@meddleware/frontend-config": "^0.0.20",
+    "@meddleware/ui": "^0.1.50",
+    "@mysten/sui": "^3.1.1",
+    "@mysten/walrus": "^2.0.4",
     "@playwright/test": "~1.64.1",
     "@types/node": "~26.6.5",
     "@vitejs/plugin-vue": "^6.0.10",

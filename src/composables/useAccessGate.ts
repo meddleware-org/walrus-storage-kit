@@ -33,6 +33,7 @@ export const PURCHASE_FAILED_MESSAGE = 'The purchase did not go through. Check y
  * shown as `PURCHASE_FAILED_MESSAGE`.
  */
 class GateUserError extends Error {
+  /** Build the error with the person-facing `message` and, optionally, the technical `cause`. */
   constructor(message: string, options?: { cause?: unknown }) {
     super(message, options)
     this.name = 'GateUserError'

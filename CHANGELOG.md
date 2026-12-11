@@ -6,6 +6,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
 
 ## [Unreleased]
 
+## [0.1.46] - 2026-12-10
+
+- `@meddleware/access-gate-client` 0.0.17 (the republished testnet `access_gate`, FU-0244), `@meddleware/frontend-config` 0.0.21 and Playwright 1.66 (FU-0152).
+
 ## [0.1.45] - 2026-12-10
 
 ## [0.1.44] - 2026-11-27

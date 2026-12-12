@@ -74,68 +74,13 @@ jobs:
             console.log('tarball:', p.files.length, 'files,', p.unpackedSize, 'bytes unpacked')
           "
 
-  # The Playwright version in the lockfile, so the browser jobs use the image built for exactly that version.
-  playwright:
-    name: Playwright version
-    runs-on: ubuntu-latest
-    outputs:
-      version: ${{ steps.v.outputs.version }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - id: v
-        run: echo "version=$(node -p "require('./package-lock.json').packages['node_modules/@playwright/test'].version")" >> "$GITHUB_OUTPUT"
-
-  # The gallery in real browsers: axe on every theme and season (jsdom cannot compute layout or colours, so the contrast rules only run here).
+  # Browser tests: the fleet's reusable workflow (frontend-config, FU-0025): the Playwright version from the lockfile, then one job per project in Playwright's image, with the pinned
+  # DejaVu fonts. Pinned by commit hash with the version in a comment, as every action is, so Dependabot moves it.
   e2e:
-    name: Real-browser accessibility (Playwright + axe, theme × season) (${{ matrix.project }})
-    needs: playwright
-    runs-on: ubuntu-latest
-    # Every test on all five browser projects, as before. Each project runs in its own job at the same time, so the
-    # run takes as long as the slowest project instead of all five in a row; each job runs in Playwright's image for
-    # the locked version (the same browser builds, their system libraries installed), so none downloads browsers or
-    # apt packages.
-    container:
-      image: mcr.microsoft.com/playwright:v${{ needs.playwright.outputs.version }}-resolute
-      # Chromium's recommended shared-memory setting for containers.
-      options: --ipc=host
-    strategy:
-      fail-fast: false
-      matrix:
-        project: [chromium, firefox, webkit, mobile-chrome, mobile-safari]
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version: '26'
-
-      - name: Install dependencies
-        run: npm ci
-
-      # A bare runner gives sans-serif, serif, monospace and system-ui to DejaVu (Ubuntu's fonts-dejavu-core 2.37), and the
-      # layout checks (reflow at 320 px, 200 % text, target sizes) were written against it. Playwright's image has no DejaVu,
-      # and its CJK font would take those names. So: the same release from upstream (checksum pinned), preferred for them. (The image has no
-      # python3 or bzip2 since 1.66: perl, which is core, unpacks the bzip2 layer and tar the rest.)
-      - name: The runner's fonts (DejaVu 2.37)
-        run: |
-          curl -fsSL -o /tmp/dejavu.tar.bz2 https://github.com/dejavu-fonts/dejavu-fonts/releases/download/version_2_37/dejavu-fonts-ttf-2.37.tar.bz2
-          echo "fa9ca4d13871dd122f61258a80d01751d603b4d3ee14095d65453b4e846e17d7  /tmp/dejavu.tar.bz2" | sha256sum -c -
-          mkdir -p /usr/share/fonts/truetype/dejavu
-          perl -MIO::Uncompress::Bunzip2=bunzip2 -e 'bunzip2($ARGV[0] => $ARGV[1]) or die "bunzip2 failed"' /tmp/dejavu.tar.bz2 /tmp/dejavu.tar
-          tar -xf /tmp/dejavu.tar -C /usr/share/fonts/truetype/dejavu --wildcards '*.ttf' --strip-components=2
-          printf '%s\n' '<?xml version="1.0"?>' '<!DOCTYPE fontconfig SYSTEM "fonts.dtd">' '<fontconfig>' \
-            '<match target="pattern"><test name="family"><string>sans-serif</string></test><edit name="family" mode="prepend_first" binding="strong"><string>DejaVu Sans</string></edit></match>' \
-            '<match target="pattern"><test name="family"><string>system-ui</string></test><edit name="family" mode="prepend_first" binding="strong"><string>DejaVu Sans</string></edit></match>' \
-            '</fontconfig>' > /etc/fonts/local.conf
-          fc-cache -f
-          for f in sans-serif system-ui serif monospace; do fc-match "$f" | grep -q DejaVu || { echo "::error::$f is $(fc-match "$f")"; exit 1; }; done
-
-      # HOME only here: the image runs as root and Firefox refuses a HOME it does not own. Set on the command, not the job, so the
-      # runner's own docker exec on the host does not read /root/.docker/config.json ("permission denied" warnings).
-      - name: Component gallery, every theme × season
-        run: HOME=/root npm run test:e2e -- --project=${{ matrix.project }}
-        env:
-          E2E_BROWSERS: all
+    name: Browser tests
+    uses: meddleware-org/frontend-config/.github/workflows/browser-tests.yml@0ad8d3ba186c7c4d394f81e8ccbd8f926e236214 # v0.0.22
+    with:
+      label: "Component gallery, every theme × season"
 
   # The package declares `engines: node >=24`; this proves the claim by running the tests on that version.
   node24-compat:
